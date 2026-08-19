@@ -50,12 +50,12 @@ The Lean kernel is the only acceptance criterion: every witness is a concrete sy
 | **Binaries** (`+`, `−`, `·`, `/`, `avg`, `^`, `log_b`) | 7 | full natural domain | — |
 | `hypot` | 1 | `ℝ² ∖ {(0,0)}` — `paper_claim_hypot` | `∀ (x, y), ∃ t, t.eval = hypot(x, y)` — `paper_claim_hypot_full` |
 | **Trig** `cos` | 1 | `ℝ ∖ {0}` | — (full domain) |
-| **Trig** `sin` | 1 | `ℝ ∖ {π/2}` (full domain via Path C′) | — |
+| **Trig** `sin` | 1 | `ℝ ∖ {π/2}` via Path C′ — the single point `x = π/2` is **not** covered | — |
 | **Trig** `arctan` | 1 | full ℝ (full domain via Path C′) | — |
 | **Trig** `tan` | 1 | `{x ∣ cos x ≠ 0}` (full natural domain via Path C′) | — |
 | **Trig** `arccos`, `arcsin` | 2 | full open `(−1, 1)` | — |
 
-**Path C′ delivered full-real-domain witnesses for `sin`, `arctan`, `tan`** via GPT Pro's recommendation: range-reduction by substitution.
+**Path C′ widened the `sin`, `arctan`, `tan` witnesses by range-reduction substitution** (GPT Pro's recommendation). `arctan` reaches all of `ℝ` and `tan` reaches its full natural domain `{x ∣ cos x ≠ 0}`; `sin` reaches `ℝ ∖ {π/2}`, so it is *not* full-domain — the point `x = π/2` is covered by no theorem in this development. All three are **witness families** (`∀x ∃t`), not single uniform witnesses.
 
 > **Two different shapes** appear in the table above:
 > - **Single structural witness** (the bulk of the artefact): one closed `EMLTerm` or `EMLTermℂ` whose `eval?` matches the paper's value on an *open* subdomain of the natural domain, independent of any environment.
@@ -65,7 +65,7 @@ The Lean kernel is the only acceptance criterion: every witness is a concrete sy
 
 See [`process_archive/gpt_pro_bundle/trig_widening/RESPONSE.md`](process_archive/gpt_pro_bundle/trig_widening/RESPONSE.md) for the verbatim consult and [`OPEN_QUESTIONS.md`](lambda_lab/proofs/eml/2603_21852/OPEN_QUESTIONS.md) for the status of the remaining plans.
 
-<a name="trig-note"></a>**Trig full-domain coverage delivered** (Path C′, 2026-05-09): the previously narrow `sin`, `arctan`, `tan` witnesses are now lifted to full natural domain via range-reduction substitution. See [`OPEN_QUESTIONS.md`](lambda_lab/proofs/eml/2603_21852/OPEN_QUESTIONS.md) for the architectural finding (Plan B's "custom log branch" was found infeasible) and Pro's recommended Path C′.
+<a name="trig-note"></a>**Trig coverage widened** (Path C′, 2026-05-09): the previously narrow `sin`, `arctan`, `tan` witnesses are lifted by range-reduction substitution — `arctan` to all of `ℝ`, `tan` to its full natural domain, and `sin` to `ℝ ∖ {π/2}` (the point `π/2` remains uncovered). See [`OPEN_QUESTIONS.md`](lambda_lab/proofs/eml/2603_21852/OPEN_QUESTIONS.md) for the architectural finding (Plan B's "custom log branch" was found infeasible) and Pro's recommended Path C′.
 
 ---
 
@@ -262,7 +262,12 @@ narrative prose under [Creative Commons Attribution-ShareAlike 4.0
 International](LICENSE-DOCS) (READMEs, DASHBOARD, AUTHOR_SUMMARY,
 REPORT.pdf, slide markdown, etc.). The source paper LaTeX in
 [`paper/`](paper/) is © Andrzej Odrzywołek and is not covered by
-either license here — it is included for reference.
+either license here; it is redistributed under the author's own
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) arXiv grant,
+with attribution.
+
+For registry purposes the licence of the repository snapshot is
+**Apache-2.0** — the single SPDX identifier detected from [`LICENSE`](LICENSE).
 
 See [`LICENSING.md`](LICENSING.md) for the precise per-file rules
 and worked examples.

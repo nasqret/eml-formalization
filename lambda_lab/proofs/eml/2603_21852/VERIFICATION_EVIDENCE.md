@@ -90,12 +90,23 @@ at all**.
 
 ```bash
 $ grep -rn '\bsorry\b\|\badmit\b' lean_workspace/EML/ --include='*.lean'
-(no output)
+lean_workspace/EML/Framework/PaperClaims.lean:33:  ... it is sorry-free ...
+lean_workspace/EML/Framework/TransplantDepths.lean:477: ... depths that admit ...
+lean_workspace/EML/Solutions/029_...lean:84:  ... no sorry ...
+lean_workspace/EML/Solutions/024_...lean:15:  ... left ... as `sorry` ...
 ```
 
-No `sorry` or `admit` anywhere in the EML source tree. The
-[`scripts/check_no_sorries.sh`](../../../../scripts/check_no_sorries.sh)
-hook (run in CI) enforces this on every commit.
+All four hits are **prose inside comments**; there is no `sorry` or `admit`
+in tactic position anywhere in the EML source tree. The authoritative check
+is the Lean kernel itself: `lake build EML` completes with no `sorry`
+warning, and `#print axioms` on every headline theorem
+(`EML/AxiomCheck.lean`) reports only `propext`, `Classical.choice` and
+`Quot.sound`.
+
+The CI gate is the inline `grep` step in
+[`.github/workflows/lake-build.yml`](../../../../.github/workflows/lake-build.yml),
+which currently covers `PaperClaims.lean` and `Sheffer.lean` only — not the
+whole tree. There is no `scripts/check_no_sorries.sh`.
 
 ## 4. PCSS Eagle HPC re-verify
 

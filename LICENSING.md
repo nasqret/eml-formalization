@@ -6,7 +6,7 @@ This repository is **dual-licensed**.
 |---|---|---|
 | **Code** — Lean sources, Python sources, shell scripts, Makefiles, Lake configs, web tool, the LaTeX `.tex` machinery that *builds* the docs (preambles, custom macros, packages — but not the prose content of the documents) | Apache License 2.0 | [`LICENSE`](LICENSE) |
 | **Documentation and narrative prose** — `README.md`, `DASHBOARD.md`, `CONTRIBUTING.md`, `LICENSING.md` (this file), `lambda_lab/.../AUTHOR_SUMMARY.md`, `lambda_lab/.../OPEN_QUESTIONS.md`, `lambda_lab/.../VERIFICATION_EVIDENCE.md`, `lambda_lab/.../README.md`, `lambda_lab/.../report/REPORT.tex` (the prose, not the LaTeX scaffolding), `lambda_lab/.../notes/proof_structure.tex` (same), slide-deck markdown under `slides/`, all `.md` files under `process_archive/` | Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) | [`LICENSE-DOCS`](LICENSE-DOCS) |
-| **The source paper** — `paper/EML.tex`, `paper/EML.bib`, `paper/Fig*.pdf`, `paper/anc/`, `paper/SupplementaryInformation.pdf` | Copyright © Andrzej Odrzywołek. **Neither license above applies.** | n/a |
+| **The source paper** — `paper/EML.tex`, `paper/EML.bib`, `paper/Fig*.pdf`, `paper/anc/`, `paper/SupplementaryInformation.pdf` | Copyright © Andrzej Odrzywołek, published on arXiv under **CC BY 4.0**. Neither license above applies; redistribution here is under the author's CC BY 4.0 grant, with attribution. | [arXiv:2603.21852](https://arxiv.org/abs/2603.21852) |
 
 ## What this means in plain English
 
@@ -31,13 +31,17 @@ See [`CITATION.cff`](CITATION.cff). The recommended attribution form is given th
 
 ## SPDX tags
 
-For automated tools, the dual licensing is captured as:
+The licence of the repository snapshot as a whole — the value recorded by
+automated tools and declared in `formalization.yaml` — is:
 
 ```
-SPDX-License-Identifier: Apache-2.0 AND CC-BY-SA-4.0
+SPDX-License-Identifier: Apache-2.0
 ```
 
-with the per-file split governed by the table above.
+CC BY-SA 4.0 is an **additional grant** covering only the prose files
+enumerated in the table above; it does not change the snapshot licence.
+The source paper under `paper/` is separately licensed by its author (see
+below) and is not covered by either grant.
 
 ## Questions
 

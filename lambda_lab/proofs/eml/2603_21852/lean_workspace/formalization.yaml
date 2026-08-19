@@ -1,0 +1,251 @@
+version: v0.4
+
+project:
+  name: "EML: all elementary functions from a single binary operator"
+  license: Apache-2.0
+  authors:
+    - "Bartosz Naskręcki"
+  responsible_maintainers:
+    - "Bartosz Naskręcki"
+  description: >-
+    A Lean 4 + Mathlib formalization of the constructive content of Andrzej
+    Odrzywołek, "All elementary functions from a single binary operator"
+    (arXiv:2603.21852, cs.SC, CC BY 4.0). The paper exhibits one binary
+    operation on the reals, eml(x, y) = exp(x) − log(y), and argues that it
+    together with the constant 1 generates the fixed scientific-calculator
+    basis of 36 symbols listed in its Table 1 — a continuous analogue of the
+    Sheffer stroke.
+
+    The Challenge module defines the paper's grammar as a three-constructor
+    inductive type (`one`, `var n`, `eml a b`, matching the paper's
+    S → 1 | eml(S, S) with a variable node added so parameterized claims can
+    be stated), gives it an Option-valued partial semantics, and states 51
+    theorems. Fifty of these assert that a specific primitive of the
+    calculator basis is realised by a term of the grammar; one
+    (`eval?_node_eq_eml`) ties the evaluator to the operator itself. Every
+    target value is a Mathlib function or constant that this development does
+    not define — Real.exp, Real.log, Real.sqrt, Real.sinh, Real.arcosh,
+    Real.artanh, Real.rpow, Real.sin, Real.arcsin, Real.arctan, Real.pi,
+    Complex.I — so each theorem is a claim about Mathlib's own special
+    functions, and the only bespoke objects are the source language and its
+    semantics.
+
+    Semantics is deliberately partial. Mathlib's Real.log is total and returns
+    the junk value 0 at non-positive arguments, which would let a proof
+    "succeed" where the paper's operator is undefined. `EMLTerm.eval?` is
+    therefore Option-valued and returns none as soon as any subterm eml(_, b)
+    has b ≤ 0; `EMLTermℂ.eval?` returns none when b = 0. So
+    `t.eval? env = some v` asserts both that every logarithm in the tree is
+    applied strictly inside its domain and that the value is v. This is
+    strictly weaker than a total evaluator would make available.
+
+    Scope, stated precisely. The claims are per-primitive statements about the
+    paper's fixed 36-symbol basis. They do NOT assert closure of the classical
+    Liouville–Ritt class of elementary functions, and no theorem here is
+    contradicted by the subsequent inexpressibility results of Carney
+    (arXiv:2605.01636), which show that EML-expressible numbers are computable
+    and that Chaitin's Ω is not EML-expressible. Every primitive is sealed on a
+    non-empty subdomain of its natural domain, and each theorem carries its
+    domain hypothesis explicitly: arcsin and arccos are proved only on the open
+    interval (−1, 1), with the endpoints ±1 not covered by any theorem here;
+    sin is covered for every x ≠ π/2, and that single point is likewise not
+    covered. Three claims (`claim_sqrt_full`, `claim_arcosh_full`,
+    `claim_hypot_full`) have the weaker witness-family shape ∀ env, ∃ t rather
+    than ∃ t, ∀ env, because at the boundary points √0, arcosh 1 and
+    hypot(0,0) no single environment-independent term works; they are stated in
+    that shape and should not be read as uniform witnesses. The trigonometric
+    claims assert that the real or imaginary PART of a complex witness equals
+    the intended real value (vc.re = …, vc.im = …), following the paper's own
+    real-part-bridge convention; this is weaker than asserting that the term
+    evaluates to the value, and is stated as such.
+
+    Verification. Every compared theorem is checked by the Lean 4.28.0 kernel
+    against Mathlib v4.28.0 and depends only on propext, Classical.choice and
+    Quot.sound. No AI output is trusted: the kernel is the sole acceptance
+    criterion.
+
+    Relation to other work. An independent Lean 4 formalization of the same
+    paper exists (github.com/tomdif/eml-lean, first commit 2026-04-14, nine
+    days before this project began); it is recorded under
+    related_formalizations with a scope comparison. Novelty of anything in this
+    development is NOT claimed: the mathematics is Odrzywołek's, and this work
+    is its machine-checked verification.
+
+classification:
+  arxiv:
+    - cs.SC
+    - math.CA
+  msc2020:
+    - "26A09"
+    - "08A40"
+    - "68W30"
+    - "33B10"
+    - "68V20"
+    - "05C05"
+
+sources:
+  - title: "All elementary functions from a single binary operator"
+    type: paper
+    relationship: formalizes
+    identifier: "arXiv:2603.21852"
+    url: "https://arxiv.org/abs/2603.21852"
+    authors:
+      - "Andrzej Odrzywołek"
+    author_endorsement: not-contacted
+    note: >-
+      The source of every mathematical result formalized here. Version 2
+      (4 Apr 2026), licensed CC BY 4.0; the arXiv source bundle is
+      redistributed in this repository under paper/ with attribution, as that
+      licence permits. The formalized claims correspond to the paper's Table 1
+      calculator basis and its constructive expressibility argument. The
+      submitter has had no contact with the author and the author has not
+      reviewed this formalization. Note that the LaTeX \title in the arXiv
+      source reads "All elementary functions from a single operator"; the
+      posted arXiv metadata title, used here, includes "binary".
+  - title: "Algebraic structure behind Odrzywołek's EML operator"
+    type: paper
+    relationship: background
+    identifier: "arXiv:2604.23893"
+    url: "https://arxiv.org/abs/2604.23893"
+    authors:
+      - "Tomasz Stachowiak"
+    note: >-
+      Follow-up analysis (26 Apr 2026, math-ph; cs.SC) of the algebraic
+      structure of the EML operator. Context for the research area; no result
+      of this paper is formalized here.
+  - title: "Inexpressibility in Exp-Minus-Log"
+    type: paper
+    relationship: background
+    identifier: "arXiv:2605.01636"
+    url: "https://arxiv.org/abs/2605.01636"
+    authors:
+      - "Mark Carney"
+    note: >-
+      Follow-up (2 May 2026, math.LO; cs.LO) proving that every
+      EML-expressible number is computable and that Chaitin's Ω is
+      inexpressible in EML. Cited because it bounds what the EML system can
+      express and therefore delimits the scope of the claims registered here;
+      none of the theorems in this submission is affected by it, since all of
+      them concern the paper's fixed 36-symbol calculator basis rather than
+      closure over a larger class.
+  - title: "EML Operator"
+    type: "web discussion"
+    relationship: background
+    url: "https://mathworld.wolfram.com/EMLOperator.html"
+    note: >-
+      Wolfram MathWorld encyclopedia entry for the operator, cited only as
+      evidence that the object has entered general mathematical reference works.
+
+related_formalizations:
+  - id: "https://github.com/tomdif/eml-lean"
+    relationship: independent
+    note: >-
+      An independent Lean 4 + Mathlib formalization of the same source paper by
+      Thomas DiFiore, created 2026-04-14, nine days before work on this project
+      began (2026-04-23); it was discovered by the present authors only while
+      preparing this submission, and the two developments share no code. Scope
+      comparison as of its commit 72bfdee3487e9705c58afef21bdfd384c22354e3
+      (2026-05-12), verified by reading that revision: it comprises 34 Lean
+      files totalling about 4,700 lines and carries two acknowledged `sorry`s
+      in EML/HeckeAction.lean. Its evaluators (EmlTree.eval, EmlExpr.eval,
+      EmlExpr₂.eval in EML/Grammar.lean) are TOTAL, of type `… → ℝ`, so they
+      inherit Mathlib's junk value Real.log 0 = 0; the present development uses
+      an Option-valued partial evaluator that returns none outside the
+      operator's domain, which is the main methodological difference between
+      the two. Its pure grammar-level tree witnesses cover a smaller set
+      (x − y, −x, 1/x, x·y in EML/Trees.lean; exp, ln, identity, zero, e in
+      EML/Grammar.lean), with the remaining primitives established as
+      identities in the `eml` function rather than as terms of the inductive
+      grammar; the present development produces a compiled grammar term for
+      each primitive it claims. Roughly half of that repository (Eichler
+      integrals, Hecke operators, eta cocycles, von Mangoldt) formalizes a
+      different Odrzywołek identity and is disjoint from the scope registered
+      here. This comparison describes that work as it stood at the commit
+      named; it is not a criticism of it, and priority for an independent Lean
+      formalization of this paper belongs to it.
+
+automation:
+  methods:
+    - method: manual
+      role: >-
+        Human direction, architecture and all editorial decisions: choice of
+        partial Option-valued semantics, the three-stage compiler design
+        (F36Expr → ELExpr → EMLTerm), the statement shapes registered here, and
+        the final wording of every claim.
+      contributors:
+        - "Bartosz Naskręcki"
+    - method: autonomous
+      tool: "Aristotle (Harmonic AI automated theorem prover)"
+      role: >-
+        Automated proof search on atomic sub-goals. Work was decomposed into
+        roughly 82 atomic "chunk" statements; 62 carry a recorded Aristotle job
+        UUID in process_archive/chunks/*/meta.json, with the prover's verbatim
+        return archived as result.lean beside each. Aristotle output was never
+        trusted directly: it was re-derived or re-assembled into the library
+        and re-checked by the Lean kernel.
+    - method: agent
+      tool: "Claude Opus 4.7 (1M context), via Claude Code"
+      role: >-
+        Lean authoring and orchestration agent under human direction. 119 of
+        the repository's 138 commits carry its Co-Authored-By trailer
+        (2026-04-23 to 2026-05-22). It assembled the Framework modules and the
+        public theorem statements.
+    - method: other
+      tool: "GPT Pro (ChatGPT Pro tier)"
+      role: >-
+        Out-of-band architectural consultation and adversarial review across at
+        least four archived rounds, deliberately run without shared context.
+        Its pre-announcement review returned a SHIP-WITH-FIXES verdict with a
+        nine-item punch list; see review.notes.
+    - method: other
+      tool: "Wolfram Mathematica"
+      role: >-
+        Numeric candidate-witness enumeration and cross-checking of proposed
+        EML identities before formalization (mathematica/).
+  notes: >-
+    The complete process record is preserved in this repository at the pinned
+    commit under process_archive/ — see process_archive/README.md,
+    process_archive/chunks/ (one directory per atomic goal, each with chunk.md,
+    target.lean, meta.json and result.lean), process_archive/gpt_pro_bundle/
+    and process_archive/AUDIT_REPORT.md.
+
+    The failure record is preserved deliberately and is part of this
+    disclosure: chunk 067 (arccos) was cancelled after more than six hours at
+    18% and was never sealed by the prover; chunks 062–065 were at one point
+    declared a "structural blocker" and that claim was later retracted as
+    wrong; chunk 038 (x²) carries a proved structural obstruction; chunk 092
+    timed out at 39% and was cancelled; chunk 094 returned a proof that was
+    vacuous on integration; and chunk 085 returned sub-goals containing `sorry`
+    together with a justification appealing to Schanuel's conjecture. None of
+    these unsealed returns is part of the Challenge registered here.
+
+    Two further disclosures, neither of which affects any compared declaration.
+    First, three theorems elsewhere in the library
+    (`no_closed_edl_neg_one`, `no_closed_edl_two`, `no_closed_edl_half` in
+    EML/Framework/EDLClosedVal.lean) are conditional on a typeclass
+    `EDLTranscendenceBarrier` for which no instance is provided; they are not
+    among the theorems submitted here. Second, `native_decide` — which would
+    introduce Lean.ofReduceBool — occurs in three anonymous `example`s in
+    EML/Solutions/043_master_formula_param_count.lean, a module that is not
+    imported by the EML root and is therefore outside both the built library
+    and the Comparator declaration set. Every theorem compared by this
+    submission was checked to depend on exactly propext, Classical.choice and
+    Quot.sound.
+
+review:
+  status: "self-assessed; independent LLM adversarial review; no human peer review"
+  reviewers:
+    - "Bartosz Naskręcki (author self-assessment and commit sign-off)"
+    - "GPT Pro (ChatGPT Pro tier) — independent adversarial review, no shared context"
+    - "Lean 4.28.0 kernel with #print axioms audit (EML/AxiomCheck.lean)"
+    - "PCSS Eagle HPC independent re-verification run (job 7041555, 2026-05-07)"
+  notes: >-
+    No human other than the author has read this formalization, and the source
+    paper's author has not reviewed it. The strongest pre-submission check was
+    an adversarial review by GPT Pro run without shared context, which returned
+    a SHIP-WITH-FIXES verdict with a nine-item punch list; all nine items were
+    executed in commit a862b7c. The exchange is archived at
+    process_archive/gpt_pro_bundle/pre_announcement_review/RESPONSE.md. One
+    punch-list item is directly reflected in the wording used above: the three
+    boundary results must be described as witness-family theorems and never as
+    "full natural domain sealed" without that qualifier.
