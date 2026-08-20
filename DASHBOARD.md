@@ -5,7 +5,7 @@
 > code in the artefact.
 
 [![Lean](https://img.shields.io/badge/Lean-4.28.0-violet)](https://leanprover.github.io/)
-[![Build](https://img.shields.io/badge/lake%20build-8062%20jobs-success)](#build-trail)
+[![Build](https://img.shields.io/badge/lake%20build-8063%20jobs-success)](#build-trail)
 [![Sorry-free](https://img.shields.io/badge/sorry-0-success)](#audit-trail)
 [![Coverage](https://img.shields.io/badge/primitives-36%2F36-success)](#coverage-matrix)
 [![Boundary](https://img.shields.io/badge/%C2%A7G%20boundary-3-orange)](#g-boundary-points)
@@ -198,26 +198,27 @@ pie showData
 
 ## <a name="code-metrics"></a> Code metrics
 
-### Top 10 framework files by line count
+### Largest framework files by line count
 
 | Lines | File | Role |
 |---:|---|---|
-| 853 | [`Framework/F36ToEL.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/F36ToEL.lean) | F36 → EL translator: 36-case dispatch with closure lemmas |
-| 554 | [`Framework/Unconditional.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/Unconditional.lean) | Domain-free wrapping helpers used by every paper claim |
-| 460 | [`Framework/PaperClaims.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/PaperClaims.lean) | **Public scoreboard** — 48 EML paper_claim theorems (incl. Path C′ `sin_full`, `arctan_full`, `tan_full`) |
-| 463 | [`Framework/Sheffer.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/Sheffer.lean) | EDL + −EML scaffolding + 8 EDL + 5 −EML paper claims (incl. EReal-grammar E3 minusInf) |
-| 584 | [`Framework/Complex/Periodicity.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/Complex/Periodicity.lean) | Path C′ infrastructure: `subst0`, `ADDsafeℂ_ofReal_ofReal`, period constants, shift terms, witness families |
-| 293 | [`Framework/ELToEML.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/ELToEML.lean) | The structural compiler (Theorem 2 in `proof_structure.pdf`) |
-| 275 | [`Framework/KCounting.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/KCounting.lean) | All 15 `K_count_*` theorems, all `:= rfl` |
-| 238 | [`Framework/Sheffer.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/Sheffer.lean) | §3.1 companion-grammar scaffolding |
-| 198 | [`Framework/StructuralLimits.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/StructuralLimits.lean) | The three §G boundary-point counterexamples |
-| 153 | [`Framework/ELExpr.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/ELExpr.lean) | EL inductive type + total/partial eval |
-| 151 | [`Framework/F36Expr.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/F36Expr.lean) | F36 inductive type — 36 named constructors |
-| 116 | [`Framework/Realization.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/Realization.lean) | `EMLRealizationℂ` packages: closed `0`, `2`, `−i`, `i`, `π` |
+| 1658 | [`Framework/Complex/Builders/Trig.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/Complex/Builders/Trig.lean) | Complex trig builders: `mkAddℂ`/`mkMulℂ`/`mkDivℂ` combinators and the literal `arctan` witness |
+| 964 | [`Framework/Builders/Transcendental.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/Builders/Transcendental.lean) | `mkSqrtPos`, `mkPowPos`, `mkDivPos`, `mkHypotPos` and the hyperbolic chain |
+| 957 | [`Framework/Complex/Closures/Trig.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/Complex/Closures/Trig.lean) | Euler-identity `cos`/`sin` witnesses and their closure lemmas |
+| 890 | [`Framework/Compilers/F36ToEL.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/Compilers/F36ToEL.lean) | F36 → EL translator: 36-case dispatch with closure lemmas |
+| 656 | [`Framework/Complex/Closures/Constants.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/Complex/Closures/Constants.lean) | Closed complex witnesses: `0`, `2`, `−i`, `i`, `π` |
+| 585 | [`Framework/Complex/Periodicity.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/Complex/Periodicity.lean) | Path C′ infrastructure: `subst0`, `ADDsafeℂ_ofReal_ofReal`, period constants, shift terms, witness families |
+| 554 | [`Framework/Builders/Unconditional.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/Builders/Unconditional.lean) | Domain-free wrapping helpers used by every paper claim |
+| 516 | [`Framework/Builders/Constants.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/Builders/Constants.lean) | `mkZero`, `mkE`, `mkNegOne`, `mkTwo`, `mkHalf` |
+| 504 | [`Framework/TransplantDepths.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/TransplantDepths.lean) | SI §5 variable-transplanting at depth multiples of four |
+| 497 | [`Framework/PaperClaims.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/PaperClaims.lean) | **Public scoreboard** — 48 EML `paper_claim_*` theorems (incl. Path C′ `sin_full`, `arctan_full`, `tan_full`) |
+| 476 | [`Framework/Sheffer.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/Sheffer.lean) | EDL + −EML companion grammars: 8 EDL + 5 −EML paper claims |
+| 409 | [`Framework/Builders/Arithmetic.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/Builders/Arithmetic.lean) | Arithmetic builders over the EL layer |
+| 293 | [`Framework/Compilers/ELToEML.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/Compilers/ELToEML.lean) | The structural compiler (Theorem 2 in `proof_structure.pdf`) |
+| 275 | [`Framework/KCounting.lean`](lambda_lab/proofs/eml/2603_21852/lean_workspace/EML/Framework/KCounting.lean) | 44 `K_count_*` theorems giving the `rfl`-checked node count of this development's own witnesses (not a check of the paper's Table 4 values) |
 
-**Total framework code:** 3 515 lines across 13 files.
-**Plus:** 62 `Solutions/` chunks (per-statement decomposition, not counted above).
-**Plus:** the trig-witness builder/closure pair under `Framework/Complex/` (the bulk of post-submission work, ~2 000 lines).
+**Total framework code:** 11 199 lines across 33 files under `EML/Framework/`, plus `EML/Core.lean` (the five declarations the Palomar Challenge states its theorems over), `EML/Basic.lean` and `EML/Term.lean`.
+**Plus:** 62 `Solutions/` chunks (per-statement decomposition, archived evidence, outside the library import graph).
 
 ### Public API surface
 
@@ -238,7 +239,7 @@ $ make scoreboard
   paper_claim_arccos_open,
   paper_claim_arcsin_narrow, paper_claim_arcsin_open,
   paper_claim_tan_narrow, paper_claim_tan_neg, paper_claim_tan_zero,
-  -- Path C′ full-real-domain witness families (added 2026-05-09):
+  -- Path C′ widened witness families (added 2026-05-09); note sin_full is ℝ ∖ {π/2}, not all of ℝ:
   paper_claim_sin_full, paper_claim_arctan_full, paper_claim_tan_full
 ```
 
@@ -366,12 +367,21 @@ A single existential, environment-quantified, evaluating to the literal `Real.pi
 
 ### Local re-verification
 
-```bash
-$ make build
-✔ [8060/8062] Built EML.Framework.GFullFix (5s)
-✔ [8061/8062] Built EML (100s)
-Build completed successfully (8062 jobs).
 ```
+$ lake build EML Challenge Solution
+...
+✔ [8062/8067] Built EML.Framework.PaperClaims (4754s)
+✔ [8063/8067] Built EML.Framework.GFullFix (2600s)
+✔ [8064/8067] Built EML (996s)
+✔ [8066/8067] Built Solution (2420s)
+Build completed successfully (8067 jobs).
+```
+
+Run on 2026-08-20, Lean 4.28.0 / Mathlib v4.28.0 (arm64-apple-darwin). Wall
+times reflect a heavily parallel run and are not per-module costs. `lake build`
+alone (the default `EML` target) reports 8063 jobs; `lake build Challenge
+Solution` reports 8066. The job total is dominated by Mathlib: this project
+contributes 37 modules to that closure.
 
 ### PCSS Eagle HPC re-verification (May 9, 2026)
 
@@ -414,11 +424,15 @@ directly into `Periodicity.lean`; and framework-as-axioms
 end-of-pipeline assembly proofs (`sin_via_cos`, `arctan_via_arcsin`,
 `tan_full`) used as references for hand-coded framework lifts.
 
-### Path C′ — full-real-domain trig (post-submission)
+### Path C′ — widened trig domains (post-submission)
 
 GPT Pro's recommendation (consult bundle in `process_archive/gpt_pro_bundle/`)
-delivered three witness-family theorems extending the previously
-narrow `sin`, `arctan`, `tan` to their full natural domains:
+delivered three witness-family theorems widening the previously narrow
+`sin`, `arctan` and `tan`. `arctan` reaches all of `ℝ` and `tan` reaches its
+full natural domain `{x | cos x ≠ 0}`; `sin` reaches `ℝ ∖ {π/2}` and is
+therefore **not** full-domain — the point `x = π/2` is covered by no theorem
+in this development. All three are witness families (`∀x ∃t`), not single
+uniform witnesses:
 
 | Theorem | Domain | Construction |
 |---|---|---|

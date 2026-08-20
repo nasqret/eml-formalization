@@ -18,13 +18,6 @@ the `EMLTerm` type.
 
 namespace EML
 
-/-- Abstract syntax of EML expressions. -/
-inductive EMLTerm
-  | one : EMLTerm
-  | var : Nat → EMLTerm
-  | eml : EMLTerm → EMLTerm → EMLTerm
-  deriving Repr
-
 namespace EMLTerm
 
 /-- Number of nodes in an `EMLTerm`. -/

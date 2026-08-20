@@ -5,7 +5,7 @@
 
 [![Lean](https://img.shields.io/badge/Lean-4.28.0-violet)](https://leanprover.github.io/)
 [![Mathlib](https://img.shields.io/badge/Mathlib-v4.28-blue)](https://github.com/leanprover-community/mathlib4)
-[![Build](https://img.shields.io/badge/lake%20build-8062%20jobs-success)](#quick-start)
+[![Build](https://img.shields.io/badge/lake%20build-8063%20jobs-success)](#quick-start)
 [![Sorry-free](https://img.shields.io/badge/sorry-0-success)](#headline)
 [![Paper](https://img.shields.io/badge/arXiv-2603.21852-darkred)](https://arxiv.org/abs/2603.21852)
 [![Code license](https://img.shields.io/badge/code-Apache--2.0-blue)](LICENSE)
@@ -31,8 +31,8 @@ The Lean kernel is the only acceptance criterion: every witness is a concrete sy
 | 📜 **Original public claims** | **61** | 48 EML + 8 EDL + 5 −EML |
 | ⭐ Frontier theorems (GPT Pro consult) | **+39** | SI §1.5 #5, §G witness-family, polynomial-binary impossibility, EDL closure scaffold (conditional on `EDLTranscendenceBarrier`), direct-macro alternative witnesses, EReal templates |
 | 📜 **Total public theorems** | **100** | 61 original + 39 frontier |
-| 🌳 K-count theorems (`rfl`-checked tree sizes) | **44** | in `EML.Framework.KCounting` (33 original + 9 direct-macro alternatives + 2 conditional-helper) |
-| 🛠 Lean kernel jobs | **8 062** | `lake build` finishes sorry-free |
+| 🌳 K-count theorems (`rfl`-checked tree sizes) | **44** | in `EML.Framework.KCounting`; a further 9 `K_count_*_compact` for alternative witnesses in `EML.Framework.AlternativeWitnesses`. These are the sizes of *our* witnesses, **not** a check of the paper's Table 4 — the compiler-built witnesses are much larger (`tanh` = 535 416 191) |
+| 🛠 Lean kernel jobs | **8 063** | `lake build` finishes sorry-free; `lake build Challenge Solution` reports 8 066. Dominated by Mathlib — this project contributes 37 modules to the closure |
 | 🚫 `sorry` / `admit` / axiom abuse | **0** | clean by `#print axioms` |
 | ⚠ §G structural boundary points | **3 / 3 sealed** | `√0`, `arcosh 1`, `hypot(0, 0)` — now sealed via witness-family quantifier flip in `GFullFix.lean` |
 
@@ -68,6 +68,34 @@ See [`process_archive/gpt_pro_bundle/trig_widening/RESPONSE.md`](process_archive
 <a name="trig-note"></a>**Trig coverage widened** (Path C′, 2026-05-09): the previously narrow `sin`, `arctan`, `tan` witnesses are lifted by range-reduction substitution — `arctan` to all of `ℝ`, `tan` to its full natural domain, and `sin` to `ℝ ∖ {π/2}` (the point `π/2` remains uncovered). See [`OPEN_QUESTIONS.md`](lambda_lab/proofs/eml/2603_21852/OPEN_QUESTIONS.md) for the architectural finding (Plan B's "custom log branch" was found infeasible) and Pro's recommended Path C′.
 
 ---
+
+## Who this is for
+
+The question the source paper answers — whether a single binary operation
+generates a prescribed set of functions — is the generation question of
+**universal algebra and clone theory** (the paper's own secondary MSC code is
+08A40); the classical Sheffer-stroke results for Boolean functions are the
+discrete case of the same question. It is also a **symbolic computation**
+question about which closed forms a given operator basis can express (MSC
+68W30, again the paper's own code), and a **definability** question, which is
+where the first follow-up work has landed: Carney
+([arXiv:2605.01636](https://arxiv.org/abs/2605.01636), math.LO) bounds the
+EML-expressible numbers, and Stachowiak
+([arXiv:2604.23893](https://arxiv.org/abs/2604.23893), math-ph) analyses the
+operator's algebraic structure.
+
+For the **Lean and Mathlib** community the artefact itself is the contribution:
+Mathlib formalises the elementary functions but has no layer expressing which of
+them a given operator basis generates. This development supplies a term algebra
+with a domain-honest `Option`-valued semantics, stated over Mathlib's own
+`Real.sin`, `Real.arcsin`, `Real.sqrt` and `Complex.I` rather than over
+surrogates.
+
+Interest in the operator is not hypothetical: within five months of the preprint
+it has a [Wolfram MathWorld entry](https://mathworld.wolfram.com/EMLOperator.html),
+two research follow-up preprints, and a second, independent Lean formalization
+([tomdif/eml-lean](https://github.com/tomdif/eml-lean)) — which predates this one
+and is compared honestly in `formalization.yaml`.
 
 ## How the proof is built
 
@@ -111,7 +139,7 @@ A taste:
 
 ```mermaid
 pie showData
-    title K-count distribution across 28 sized witnesses (paper Table 4)
+    title K-count distribution across 28 sized witnesses (this development's terms)
     "≤ 100 (atoms, simple unaries)" : 11
     "100–10 000 (compiled small ops)" : 8
     "10 000–1 000 000 (deep compositions)" : 5
@@ -180,7 +208,7 @@ make prereqs              # checks elan, lake, python3, git
 make build                # lake build, ~30–60 min cold cache, seconds incrementally
 ```
 
-Expected result: `Build completed successfully (8062 jobs).` On a cold Mathlib cache the first build pulls ~6 GB of `olean` files; subsequent builds are incremental.
+Expected result: `Build completed successfully (8063 jobs).` (`lake build Challenge Solution`, which builds the Palomar statement/proof pair, reports 8066.) On a cold Mathlib cache the first build pulls ~6 GB of `olean` files; subsequent builds are incremental.
 
 ### Verify what's sealed
 

@@ -25,17 +25,6 @@ discharge the obligation.
 
 namespace EML
 
-/-- Partial-semantics evaluation of an EML term. Returns `none` if any
-intermediate `eml(_, b)` has `b ≤ 0`. -/
-noncomputable def EMLTerm.eval? (env : Nat → ℝ) : EMLTerm → Option ℝ
-  | .one     => some 1
-  | .var n   => some (env n)
-  | .eml a b =>
-      match EMLTerm.eval? env a, EMLTerm.eval? env b with
-      | some va, some vb =>
-          if 0 < vb then some (Real.exp va - Real.log vb) else none
-      | _, _ => none
-
 @[simp] lemma EMLTerm.eval?_one (env : Nat → ℝ) :
     (EMLTerm.one).eval? env = some 1 := rfl
 

@@ -13,14 +13,20 @@ green and the headline theorems are axiom-clean").
 ## 1. Full library build — `lake build EML`
 
 ```
-✔ [8056/8062] Built EML.Framework.Sheffer (31s)
-✔ [8057/8062] Built EML.Framework.TransplantDepths (31s)
-✔ [8058/8062] Built EML.Framework.EDLClosedVal (35s)
-✔ [8059/8062] Built EML.Framework.PolynomialBinary (154s)
-✔ [8060/8062] Built EML.Framework.AlternativeWitnesses (154s)
-✔ [8061/8062] Built EML (125s)
-Build completed successfully (8062 jobs).
+$ lake build EML Challenge Solution
+...
+✔ [8062/8067] Built EML.Framework.PaperClaims (4754s)
+✔ [8063/8067] Built EML.Framework.GFullFix (2600s)
+✔ [8064/8067] Built EML (996s)
+✔ [8066/8067] Built Solution (2420s)
+Build completed successfully (8067 jobs).
 ```
+
+Run on 2026-08-20, Lean 4.28.0 / Mathlib v4.28.0 (arm64-apple-darwin). Wall
+times reflect a heavily parallel run and are not per-module costs. `lake build`
+alone (the default `EML` target) reports 8063 jobs; `lake build Challenge
+Solution` reports 8066. The job total is dominated by Mathlib: this project
+contributes 37 modules to that closure.
 
 All 8 062 jobs build clean. The output above is the verbatim tail of
 `lake build EML` from a local re-run; warnings are confined to

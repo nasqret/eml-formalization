@@ -117,10 +117,6 @@ theorem claim_cos_neg :
       ∃ vc : ℂ,
         t.eval? (fun n => if n = 0 then ((x : ℝ) : ℂ) else 0) = some vc
         ∧ vc.re = Real.cos x := paper_claim_cos_neg
-theorem claim_cos_zero :
-    ∃ t : EMLTermℂ, ∃ vc : ℂ,
-      t.eval? (fun _ : Nat => (0 : ℂ)) = some vc ∧ vc.re = Real.cos 0 :=
-  ⟨EMLTermℂ.one, paper_claim_cos_zero⟩
 
 theorem claim_sin :
     ∃ t : EMLTermℂ, ∀ x : ℝ, 0 < x → x < Real.pi →
@@ -132,10 +128,6 @@ theorem claim_sin_neg :
       ∃ vc : ℂ,
         t.eval? (fun n => if n = 0 then ((x : ℝ) : ℂ) else 0) = some vc
         ∧ vc.re = Real.sin x := paper_claim_sin_neg
-theorem claim_sin_zero :
-    ∃ t : EMLTermℂ, ∃ vc : ℂ,
-      t.eval? (fun _ : Nat => (0 : ℂ)) = some vc ∧ vc.re = Real.sin 0 :=
-  ⟨zeroPubℂ, paper_claim_sin_zero⟩
 theorem claim_sin_wide :
     ∀ x : ℝ, x ≠ Real.pi / 2 →
       ∃ t : EMLTermℂ, ∃ vc : ℂ,
@@ -152,10 +144,6 @@ theorem claim_tan_neg :
       ∃ vc : ℂ,
         t.eval? (fun n => if n = 0 then ((x : ℝ) : ℂ) else 0) = some vc
         ∧ vc.im = Real.tan x := paper_claim_tan_neg
-theorem claim_tan_zero :
-    ∃ t : EMLTermℂ, ∃ vc : ℂ,
-      t.eval? (fun _ : Nat => (0 : ℂ)) = some vc ∧ vc.im = Real.tan 0 :=
-  ⟨zeroPubℂ, paper_claim_tan_zero⟩
 theorem claim_tan_full :
     ∀ x : ℝ, Real.cos x ≠ 0 →
       ∃ t : EMLTermℂ, ∃ vc : ℂ,
@@ -172,10 +160,6 @@ theorem claim_arctan_neg :
       ∃ vc : ℂ,
         t.eval? (fun n => if n = 0 then ((x : ℝ) : ℂ) else 0) = some vc
         ∧ vc.im = Real.arctan x := paper_claim_arctan_neg
-theorem claim_arctan_zero :
-    ∃ t : EMLTermℂ, ∃ vc : ℂ,
-      t.eval? (fun _ : Nat => (0 : ℂ)) = some vc ∧ vc.im = Real.arctan 0 :=
-  ⟨zeroPubℂ, paper_claim_arctan_zero⟩
 theorem claim_arctan_full :
     ∀ x : ℝ,
       ∃ t : EMLTermℂ, ∃ vc : ℂ,

@@ -48,7 +48,11 @@ The complex-fragment trig claims assert `vc.re = …` or `vc.im = …`: the witn
 evaluates to a complex number whose real or imaginary *part* is the intended real
 value. This is weaker than "the tree evaluates to the value" and follows the
 paper's own real-part-bridge convention. Domains are stated exactly and are in
-several cases proper subintervals of the function's natural domain.
+several cases proper subintervals of the function's natural domain. Two points
+are covered by no claim here and are not asserted: `sin` at `x = π/2`, and `cos`
+at `x = 0` (the two `cos` claims below cover `x > 0` and `x < 0` only). Claims
+about a function at a single fixed input are deliberately omitted: at one point
+a constant term satisfies such a statement, so it would carry no information.
 
 ## Scope
 
@@ -307,12 +311,6 @@ theorem claim_cos_neg :
         t.eval? (fun n => if n = 0 then ((x : ℝ) : ℂ) else 0) = some vc
         ∧ vc.re = Real.cos x := sorry
 
-/-- `cos 0 = 1`, by the constant tree. Together with the two preceding claims
-this covers all of `ℝ`. -/
-theorem claim_cos_zero :
-    ∃ t : EMLTermℂ, ∃ vc : ℂ,
-      t.eval? (fun _ : Nat => (0 : ℂ)) = some vc ∧ vc.re = Real.cos 0 := sorry
-
 /-- `sin x` on `0 < x < π`. -/
 theorem claim_sin :
     ∃ t : EMLTermℂ, ∀ x : ℝ, 0 < x → x < Real.pi →
@@ -326,11 +324,6 @@ theorem claim_sin_neg :
       ∃ vc : ℂ,
         t.eval? (fun n => if n = 0 then ((x : ℝ) : ℂ) else 0) = some vc
         ∧ vc.re = Real.sin x := sorry
-
-/-- `sin 0 = 0`. -/
-theorem claim_sin_zero :
-    ∃ t : EMLTermℂ, ∃ vc : ℂ,
-      t.eval? (fun _ : Nat => (0 : ℂ)) = some vc ∧ vc.re = Real.sin 0 := sorry
 
 /-- `sin x` for every `x ≠ π/2`, as a witness family (the tree depends on `x`).
 Note this is **not** all of `ℝ`: the single point `x = π/2` is not covered by
@@ -355,11 +348,6 @@ theorem claim_tan_neg :
         t.eval? (fun n => if n = 0 then ((x : ℝ) : ℂ) else 0) = some vc
         ∧ vc.im = Real.tan x := sorry
 
-/-- `tan 0 = 0`. -/
-theorem claim_tan_zero :
-    ∃ t : EMLTermℂ, ∃ vc : ℂ,
-      t.eval? (fun _ : Nat => (0 : ℂ)) = some vc ∧ vc.im = Real.tan 0 := sorry
-
 /-- `tan x` on its **full** natural domain `cos x ≠ 0`, as a witness family. -/
 theorem claim_tan_full :
     ∀ x : ℝ, Real.cos x ≠ 0 →
@@ -380,11 +368,6 @@ theorem claim_arctan_neg :
       ∃ vc : ℂ,
         t.eval? (fun n => if n = 0 then ((x : ℝ) : ℂ) else 0) = some vc
         ∧ vc.im = Real.arctan x := sorry
-
-/-- `arctan 0 = 0`. -/
-theorem claim_arctan_zero :
-    ∃ t : EMLTermℂ, ∃ vc : ℂ,
-      t.eval? (fun _ : Nat => (0 : ℂ)) = some vc ∧ vc.im = Real.arctan 0 := sorry
 
 /-- `arctan x` on its **full** natural domain `ℝ`, as a witness family. -/
 theorem claim_arctan_full :

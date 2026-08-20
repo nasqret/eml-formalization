@@ -8,15 +8,22 @@ import EML.Framework.Complex.Closures.Trig
 /-!
 # K-counting — RPN-length of public EML witness terms
 
-`RPN_length : EMLTermℂ → ℕ` counts the number of `eml` constructors in
-a term tree. This matches the paper's "K" figures in Supplementary
-Table 4 (witness lengths in reverse-Polish notation, where each `eml`
-node contributes one operator and atoms contribute one each).
+`RPN_length : EMLTermℂ → ℕ` counts the nodes of a term tree, following
+the same reverse-Polish convention as the paper's "K" figures in
+Supplementary Table 4: each `eml` node contributes one operator and each
+atom contributes one.
 
-For terms whose definitions are public (the closed numeric constants
-exposed in `Closures/Constants.lean`), the K-count reduces by `decide`
-to a numeric literal, giving a machine-checked counterpart to each row
-of Table 4.
+What these theorems establish is the size of **this development's own
+witnesses**, reduced by `rfl` to a numeric literal. They are *not* a
+verification of Table 4's values, and for the compositional primitives
+they are very far from them: the witnesses here are produced by the
+structural compiler rather than by search, so e.g. `K_count_tanh` is
+535 416 191 and `K_count_logb` is 9 929 087, against the small minimal
+trees the paper reports. Only the atoms and the shallowest primitives
+agree with Table 4 (`K_count_exp = 3`, `K_count_log = 7`,
+`K_count_minus = 17`). Of the 44 counts here, 16 are at most 250 nodes
+and 28 are larger. Finding minimal witnesses is a separate problem that
+this development does not address.
 
 Atoms contribute 1 each; `eml(a, b)` contributes `1 + length(a) + length(b)`.
 This matches the standard RPN convention (postfix: emit children, then

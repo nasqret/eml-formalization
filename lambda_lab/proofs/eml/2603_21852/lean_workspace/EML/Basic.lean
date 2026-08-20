@@ -1,5 +1,4 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import EML.Core
 
 /-!
 # EML core operator
@@ -13,9 +12,6 @@ chunks under `EML.Solutions`.
 -/
 
 namespace EML
-
-/-- The EML operator: `eml(x, y) = exp(x) - log(y)`. -/
-noncomputable def eml (x y : ℝ) : ℝ := Real.exp x - Real.log y
 
 /-- The EDL variant: `edl(x, y) = exp(x) / log(y)`. -/
 noncomputable def edl (x y : ℝ) : ℝ := Real.exp x / Real.log y

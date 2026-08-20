@@ -143,7 +143,7 @@ scoreboard:
 	    | sed 's/^theorem /  /'
 	@echo ""
 	@echo "==== K-counts (machine-checked tree sizes from KCounting.lean) ===="
-	@grep -E "K_count_[a-zA-Z_]+ : .* = [0-9]+ := rfl" $(LEAN_DIR)/EML/Framework/KCounting.lean \
+	@grep -E "^theorem K_count_[a-zA-Z_0-9']+" $(LEAN_DIR)/EML/Framework/KCounting.lean \
 	    | sed 's/^theorem //; s/^/  /' | head -50
 
 .PHONY: stats
@@ -153,7 +153,7 @@ stats:
 	@echo "  Lean files in framework:    $$(find $(LEAN_DIR)/EML/Framework -name '*.lean' | wc -l | tr -d ' ')"
 	@echo "  Lean files in solutions:    $$(find $(LEAN_DIR)/EML/Solutions -name '*.lean' | wc -l | tr -d ' ')"
 	@echo "  paper_claim theorems:       $$(grep -c '^theorem paper_claim_' $(LEAN_DIR)/EML/Framework/PaperClaims.lean)"
-	@echo "  K_count theorems:           $$(grep -c 'K_count_[a-zA-Z_]* :.*:= rfl' $(LEAN_DIR)/EML/Framework/KCounting.lean)"
+	@echo "  K_count theorems:           $$(grep -cE '^theorem K_count_' $(LEAN_DIR)/EML/Framework/KCounting.lean)"
 	@echo "  notes/ documents:           $$(ls -1 $(NOTES_DIR) 2>/dev/null | wc -l | tr -d ' ')"
 
 # ===== Documents =====

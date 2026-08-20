@@ -1,3 +1,4 @@
+import EML.Core
 import EML.Framework.Complex.Partial
 
 /-!
@@ -18,27 +19,6 @@ Same forward-only spec convention as the real layer (see
 -/
 
 namespace EML
-
-/-- Abstract syntax of a complex EML term. -/
-inductive EMLTermℂ where
-  /-- The constant `1`. -/
-  | one : EMLTermℂ
-  /-- A variable lookup `env n`. -/
-  | var : Nat → EMLTermℂ
-  /-- `eml(a, b) = exp(a) − log(b)`, partial when `b = 0`. -/
-  | eml : EMLTermℂ → EMLTermℂ → EMLTermℂ
-  deriving Repr
-
-/-- Partial-semantics evaluation. Returns `none` if any nested
-`eml(_, b)` has `b ≠ 0` violated. -/
-noncomputable def EMLTermℂ.eval? (env : Nat → ℂ) : EMLTermℂ → Option ℂ
-  | .one     => some 1
-  | .var n   => some (env n)
-  | .eml a b =>
-      match EMLTermℂ.eval? env a, EMLTermℂ.eval? env b with
-      | some va, some vb =>
-          if vb = 0 then none else some (Complex.exp va - Complex.log vb)
-      | _, _ => none
 
 @[simp] lemma EMLTermℂ.eval?_one (env : Nat → ℂ) :
     (EMLTermℂ.one).eval? env = some 1 := rfl
