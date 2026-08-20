@@ -167,7 +167,7 @@ private lemma eval?_t₂ℂ (env : Nat → ℂ) :
   rw [Complex.log_one, sub_zero,
       show (1 : ℂ) = ((1 : ℝ) : ℂ) from by push_cast; rfl, exp_ofReal']
 
-private lemma t₂ℂ_ne (env : Nat → ℂ) :
+private lemma t₂ℂ_ne (_env : Nat → ℂ) :
     ((Real.exp 1 : ℝ) : ℂ) ≠ 0 := by
   have := Real.exp_pos (1 : ℝ)
   exact_mod_cast this.ne'
@@ -181,7 +181,7 @@ private lemma eval?_t₃ℂ (env : Nat → ℂ) :
       show (1 : ℂ) = ((1 : ℝ) : ℂ) from by push_cast; rfl, exp_ofReal']
   push_cast; ring
 
-private lemma t₃ℂ_ne (env : Nat → ℂ) :
+private lemma t₃ℂ_ne (_env : Nat → ℂ) :
     ((Real.exp 1 - 1 : ℝ) : ℂ) ≠ 0 := by
   have := e_minus_one_pos
   exact_mod_cast this.ne'
@@ -202,7 +202,7 @@ private lemma eval?_t₅ℂ (env : Nat → ℂ) :
   rw [h]; congr 1
   rw [Complex.log_one, sub_zero, exp_ofReal']
 
-private lemma t₅ℂ_ne (env : Nat → ℂ) :
+private lemma t₅ℂ_ne (_env : Nat → ℂ) :
     ((Real.exp (Real.exp 1 - Real.log (Real.exp 1 - 1)) : ℝ) : ℂ) ≠ 0 := by
   have := Real.exp_pos (Real.exp 1 - Real.log (Real.exp 1 - 1))
   exact_mod_cast this.ne'
@@ -232,7 +232,7 @@ private lemma eval?_t₈ℂ (env : Nat → ℂ) :
   rw [h]; congr 1
   rw [Complex.log_one, sub_zero, exp_ofReal']
 
-private lemma t₈ℂ_ne (env : Nat → ℂ) :
+private lemma t₈ℂ_ne (_env : Nat → ℂ) :
     ((Real.exp (Real.exp 1 - 2) : ℝ) : ℂ) ≠ 0 := by
   have := Real.exp_pos (Real.exp 1 - 2)
   exact_mod_cast this.ne'
@@ -370,9 +370,9 @@ private lemma eval?_LogN1ℂ (env : Nat → ℂ) :
         Real.log_exp, Complex.log_neg_one]
     push_cast; ring
   rw [h_log_neg_e]
-  push_cast; ring
+  ring
 
-private lemma LogN1ℂ_ne (env : Nat → ℂ) : -((Real.pi : ℝ) : ℂ) * Complex.I ≠ 0 := by
+private lemma LogN1ℂ_ne (_env : Nat → ℂ) : -((Real.pi : ℝ) : ℂ) * Complex.I ≠ 0 := by
   intro h
   have h_im := congrArg Complex.im h
   simp [Real.pi_pos.ne'] at h_im
@@ -381,9 +381,9 @@ private lemma log_neg_pi_I :
     Complex.log (-((Real.pi : ℝ) : ℂ) * Complex.I) =
       ((Real.log Real.pi : ℝ) : ℂ) - (Real.pi : ℂ) / 2 * Complex.I := by
   rw [show -((Real.pi : ℝ) : ℂ) * Complex.I = ((Real.pi : ℝ) : ℂ) * (-Complex.I) from by ring,
-      Complex.log_ofReal_mul Real.pi_pos (by simpa using Complex.I_ne_zero),
+      Complex.log_ofReal_mul Real.pi_pos (by simp),
       Complex.log_neg_I]
-  push_cast; ring
+  ring
 
 private lemma arg_LogN1ℂ_lt_pi : Complex.arg (-((Real.pi : ℝ) : ℂ) * Complex.I) < Real.pi := by
   apply Complex.arg_lt_pi_iff.mpr
@@ -451,7 +451,7 @@ private lemma eval?_Halveℂ (env : Nat → ℂ) :
   rw [hsub, Complex.exp_add, exp_ofReal',
       Real.exp_log (by linarith [Real.pi_pos] : (0:ℝ) < Real.pi / 2)]
   have hexp_neg : Complex.exp (-(Real.pi : ℂ) / 2 * Complex.I) = -Complex.I := by
-    rw [show (-(Real.pi : ℂ) / 2 * Complex.I) = (-(Real.pi : ℝ) / 2 : ℂ) * Complex.I from by push_cast; ring]
+    rw [show (-(Real.pi : ℂ) / 2 * Complex.I) = (-(Real.pi : ℝ) / 2 : ℂ) * Complex.I from by ring]
     exact Complex.exp_neg_pi_div_two_mul_I
   rw [hexp_neg]
   push_cast; ring
@@ -462,7 +462,7 @@ private lemma eval?_NegIℂ (env : Nat → ℂ) : NegIℂ.eval? env = some (-Com
   unfold NegIℂ
   have h := eval?_ExpTℂ (eval?_Halveℂ env)
   rw [h]; congr 1
-  rw [show (-((Real.pi : ℝ) : ℂ) / 2 * Complex.I) = (-(Real.pi : ℝ) / 2 : ℂ) * Complex.I from by push_cast; ring]
+  rw [show (-((Real.pi : ℝ) : ℂ) / 2 * Complex.I) = (-(Real.pi : ℝ) / 2 : ℂ) * Complex.I from by ring]
   exact Complex.exp_neg_pi_div_two_mul_I
 
 private def Mℂ : EMLTermℂ := .eml NegIℂ (.eml NegIℂ .one)
@@ -488,8 +488,8 @@ private lemma Mℂ_ne : Complex.exp (-Complex.I) + Complex.I ≠ 0 := by
   have h_cos_pos : 0 < Real.cos 1 := Real.cos_one_pos
   simp only [Complex.add_re, Complex.exp_re, Complex.I_re, Complex.I_im,
              Complex.neg_re, Complex.neg_im, Complex.zero_re, neg_zero,
-             Real.exp_zero, one_mul, Complex.exp_im, Real.cos_neg, mul_zero,
-             zero_add, add_zero] at hr
+             Real.exp_zero, one_mul, Real.cos_neg,
+             add_zero] at hr
   linarith
 
 private lemma arg_Mℂ_lt_pi : Complex.arg (Complex.exp (-Complex.I) + Complex.I) < Real.pi := by
@@ -595,7 +595,7 @@ private lemma eval?_inner_add {env : Nat → ℂ} {x : ℝ}
   -- a.im = π/2 ∈ (-π, π]
   have ha_im : a.im = Real.pi / 2 := by
     rw [ha_def]
-    simp [Complex.mul_im, Complex.mul_re, Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im]
+    simp [Complex.mul_im, Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im]
   have ha_im_lo : -Real.pi < a.im := by rw [ha_im]; linarith [Real.pi_pos]
   have ha_im_hi : a.im ≤ Real.pi := by rw [ha_im]; linarith [Real.pi_pos]
   have e_one_mlT_one :
@@ -655,14 +655,14 @@ private lemma eval?_inner_add {env : Nat → ℂ} {x : ℝ}
       push_cast; ring
     rw [heq]
     have h_pos : 0 < Real.pi / 2 - 1 := by linarith [Real.pi_gt_three]
-    rw [Complex.log_ofReal_mul h_pos (by simpa using Complex.I_ne_zero),
+    rw [Complex.log_ofReal_mul h_pos (by simp),
         Complex.log_neg_I]
-    push_cast; ring
+    ring
   -- Step 8: eml(one, eml(eml(one, ...), one)) = exp 1 - log(exp(exp 1 - log(exp a - a)))
   -- The argument's im = (exp 1 - log(exp a - a)).im = -(log(exp a - a)).im = -(-(π/2)) = π/2 ∈ (-π, π]
   have h_log_im : (Complex.log (Complex.exp a - a)).im = -(Real.pi / 2) := by
     rw [h_log_exp_a_minus_a]
-    simp [Complex.sub_im, Complex.ofReal_im, Complex.mul_im, Complex.mul_re,
+    simp [Complex.sub_im, Complex.ofReal_im, Complex.mul_im,
           Complex.I_re, Complex.I_im]
   have helogexpa_im : (Complex.exp 1 - Complex.log (Complex.exp a - a)).im = Real.pi / 2 := by
     rw [Complex.sub_im, h_log_im]
@@ -774,7 +774,7 @@ of the EML grammar at the complex/non-positivity-controlled level
 noncomputable def realizeℂ_exp_I_var :
     EMLRealizationℂ
       (fun env =>
-        if h : ∃ x : ℝ, 0 < x ∧ env 0 = ((x : ℝ) : ℂ)
+        if _h : ∃ x : ℝ, 0 < x ∧ env 0 = ((x : ℝ) : ℂ)
         then some (Complex.exp (Complex.I * env 0))
         else none) where
   term := cosTermℂ
@@ -800,8 +800,8 @@ theorem cos_re_bridge {env : Nat → ℂ} {x : ℝ} (hx : 0 < x)
   rw [show (Complex.I * ((x : ℝ) : ℂ)) = ((x : ℝ) : ℂ) * Complex.I from by ring]
   rw [Complex.exp_re]
   simp [Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im,
-        Complex.ofReal_re, Complex.ofReal_im, Complex.cos_ofReal_re,
-        Complex.sin_ofReal_re, Complex.cos_ofReal_im, Complex.sin_ofReal_im]
+        Complex.ofReal_re, Complex.ofReal_im,
+        ]
 
 /-! ## Sin variant: `exp(Complex.I * (z - π/2))`, real part = sin x
 
@@ -849,7 +849,7 @@ private lemma eval?_sinTermℂ {env : Nat → ℂ} {x : ℝ}
   rw [h_cos_eq] at hcos
   -- mkLogℂ cosTermℂ eval = log(exp(x*Complex.I)) = x*Complex.I, since (x*Complex.I).im = x ∈ (0,π) ⊂ (-π,π]
   have h_xI_im : (((x : ℝ) : ℂ) * Complex.I).im = x := by
-    simp [Complex.mul_im, Complex.mul_re, Complex.I_re, Complex.I_im,
+    simp [Complex.mul_im, Complex.I_re, Complex.I_im,
           Complex.ofReal_re, Complex.ofReal_im]
   have h_xI_im_lo : -Real.pi < (((x : ℝ) : ℂ) * Complex.I).im := by rw [h_xI_im]; linarith [Real.pi_pos]
   have h_xI_im_hi : (((x : ℝ) : ℂ) * Complex.I).im ≤ Real.pi := by rw [h_xI_im]; linarith
@@ -886,7 +886,7 @@ private lemma eval?_sinTermℂ {env : Nat → ℂ} {x : ℝ}
     rw [h_arg_xI]; linarith [Real.pi_pos]
   -- (mkLogℂ iTerm).eval.im = ((π/2:ℝ):ℂ * Complex.I).im = π/2 ∈ (-π,π]
   have h_logi_im : (((Real.pi / 2 : ℝ) : ℂ) * Complex.I).im = Real.pi / 2 := by
-    simp [Complex.mul_im, Complex.mul_re, Complex.I_re, Complex.I_im,
+    simp [Complex.mul_im, Complex.I_re, Complex.I_im,
           Complex.ofReal_re, Complex.ofReal_im]
   have h_logi_im_lo : -Real.pi < (((Real.pi / 2 : ℝ) : ℂ) * Complex.I).im := by
     rw [h_logi_im]; linarith [Real.pi_pos]
@@ -934,7 +934,7 @@ source chunk: the Euler-shifted exponential plus a real-part bridge.
 noncomputable def realizeℂ_exp_I_sub_pi2 :
     EMLRealizationℂ
       (fun env =>
-        if h : ∃ x : ℝ, 0 < x ∧ x < Real.pi ∧ env 0 = ((x : ℝ) : ℂ)
+        if _h : ∃ x : ℝ, 0 < x ∧ x < Real.pi ∧ env 0 = ((x : ℝ) : ℂ)
         then some (Complex.exp (((env 0).re : ℂ) * Complex.I -
                                 ((Real.pi / 2 : ℝ) : ℂ) * Complex.I))
         else none) where

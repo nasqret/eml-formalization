@@ -1239,7 +1239,7 @@ theorem arcsin_im_bridge_open {x : ℝ} (hxlo : -1 < x) (hxhi : x < 1) :
   -- Compute Complex.log I = (π/2) * I
   have h_logI_im : (Complex.log Complex.I).im = Real.pi / 2 := by
     rw [Complex.log_I]
-    simp [Complex.mul_im, Complex.I_re, Complex.I_im, Complex.div_re, Complex.div_im]
+    simp [Complex.mul_im, Complex.I_re, Complex.I_im]
   -- arccosTermℂ → some (Complex.log (x + i√(1-x²)))
   have h_arc : arccosTermℂ.eval? env =
       some (Complex.log (((x : ℝ) : ℂ) +

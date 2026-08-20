@@ -306,7 +306,7 @@ private lemma eval?_LogN1 (env : Nat → ℂ) :
   rw [hc]
   congr 1
   rw [Complex.exp_zero, h_log]
-  push_cast; ring
+  ring
 
 /-! ## Auxiliary `arg` and non-zero facts -/
 
@@ -334,9 +334,9 @@ private lemma log_neg_pi_I :
   rw [show -((Real.pi : ℝ) : ℂ) * Complex.I =
           ((Real.pi : ℝ) : ℂ) * (-Complex.I) from by ring,
       Complex.log_ofReal_mul Real.pi_pos
-        (by simpa using Complex.I_ne_zero),
+        (by simp),
       Complex.log_neg_I]
-  push_cast; ring
+  ring
 
 /-! ## `eval?_Lg_LogN1` and `eval?_Lg_TwoT` -/
 
@@ -437,7 +437,7 @@ private lemma eval?_Halve (env : Nat → ℂ) :
   have h_exp_neg :
       Complex.exp (-(Real.pi : ℂ) / 2 * Complex.I) = -Complex.I := by
     rw [show (-(Real.pi : ℂ) / 2 * Complex.I) =
-          (-(Real.pi : ℝ) / 2 : ℂ) * Complex.I from by push_cast; ring]
+          (-(Real.pi : ℝ) / 2 : ℂ) * Complex.I from by ring]
     exact Complex.exp_neg_pi_div_two_mul_I
   rw [hsub_eq, Complex.exp_add, exp_ofReal',
       Real.exp_log (by linarith [Real.pi_pos] : (0:ℝ) < Real.pi / 2),
@@ -456,7 +456,7 @@ private lemma eval?_NegI (env : Nat → ℂ) :
   rw [h]
   congr 1
   rw [show (-((Real.pi : ℝ) : ℂ) / 2 * Complex.I) =
-        (-(Real.pi : ℝ) / 2 : ℂ) * Complex.I from by push_cast; ring]
+        (-(Real.pi : ℝ) / 2 : ℂ) * Complex.I from by ring]
   exact Complex.exp_neg_pi_div_two_mul_I
 
 /-! ## `Lg NegI` and pi witness -/
@@ -475,7 +475,7 @@ private lemma eval?_Lg_NegI (env : Nat → ℂ) :
   have h := eval?_Lg_of_arg_lt_pi env (eval?_NegI env) negI_ne arg_NegI_lt_pi
   rw [show Complex.log (-Complex.I) =
         -((Real.pi : ℝ) : ℂ) / 2 * Complex.I from by
-        rw [Complex.log_neg_I]; push_cast; ring] at h
+        rw [Complex.log_neg_I]; ring] at h
   exact h
 
 private def pi_term : EMLTermℂ := ExpT (Sub (Lg LogN1) (Lg NegI))
@@ -484,7 +484,7 @@ private lemma im_Lg_NegI_value :
     (-((Real.pi : ℝ) : ℂ) / 2 * Complex.I).im = -(Real.pi / 2) := by
   simp [Complex.mul_im, Complex.I_im, Complex.I_re,
         Complex.ofReal_re, Complex.ofReal_im,
-        Complex.neg_re, Complex.neg_im, neg_div]
+        Complex.neg_im, neg_div]
 
 private lemma eval?_pi_term (env : Nat → ℂ) :
     pi_term.eval? env = some ((Real.pi : ℂ)) := by
@@ -513,7 +513,7 @@ private lemma eval?_pi_term (env : Nat → ℂ) :
       ((Real.log Real.pi : ℝ) : ℂ) - (Real.pi : ℂ) / 2 * Complex.I -
           (-((Real.pi : ℝ) : ℂ) / 2 * Complex.I) =
         ((Real.log Real.pi : ℝ) : ℂ) := by
-    push_cast; ring
+    ring
   rw [hsub_eq, exp_ofReal', Real.exp_log Real.pi_pos]
 
 /-! ## i_term: eval = `Complex.I` -/
@@ -551,8 +551,8 @@ private lemma Mt_value_ne :
   have h_cos_pos : 0 < Real.cos 1 := Real.cos_one_pos
   simp only [Complex.add_re, Complex.exp_re, Complex.I_re, Complex.I_im,
              Complex.neg_re, Complex.neg_im, Complex.zero_re, neg_zero,
-             Real.exp_zero, one_mul, Complex.exp_im, Real.cos_neg, mul_zero,
-             zero_add, add_zero] at hr
+             Real.exp_zero, one_mul, Real.cos_neg,
+             add_zero] at hr
   linarith
 
 private lemma arg_Mt_value_lt_pi :
