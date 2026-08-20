@@ -18,7 +18,7 @@
 
 **All 36 paper primitives are formalized via literal `EMLTermℂ` (or `EMLTerm`) witness terms whose `eval?` matches the paper's stated value, on a non-empty open subdomain of the natural mathematical domain. The three §G boundary points the paper itself flags (`√0`, `arcosh 1`, `hypot(0, 0)`) are additionally sealed via witness-family theorems (`∀ env, [hyp] → ∃ t, …`) in `GFullFix.lean`.**
 
-The Lean kernel is the only acceptance criterion: every witness is a concrete syntax tree whose partial evaluation (`Option ℂ`-valued) is checked to equal the corresponding `Real.sin x`, `Real.exp x`, `Real.arcsin x`, etc.
+The Lean kernel is the only acceptance criterion: every witness is a concrete syntax tree whose partial evaluation (`Option`-valued) is checked against the corresponding Mathlib function. Two shapes occur. Real-fragment claims assert that the tree evaluates *to* the value — `t.eval? env = some (Real.exp (env 0))`. Complex-fragment claims (`π`, `i`, and the six trigonometric primitives) assert that the real or imaginary **part** of the evaluated complex value is the intended real number — `vc.re = Real.cos x`, `vc.im = Real.arctan x` — which is weaker, follows the paper's own real-part-bridge convention, and is stated as such in `Challenge.lean`.
 
 ### At a glance
 
@@ -49,7 +49,7 @@ The Lean kernel is the only acceptance criterion: every witness is a concrete sy
 | `arcosh` | 1 | `(1, ∞)` — `paper_claim_arcosh` | `∀ x ≥ 1, ∃ t, t.eval = arcosh x` — `paper_claim_arcosh_full` |
 | **Binaries** (`+`, `−`, `·`, `/`, `avg`, `^`, `log_b`) | 7 | full natural domain | — |
 | `hypot` | 1 | `ℝ² ∖ {(0,0)}` — `paper_claim_hypot` | `∀ (x, y), ∃ t, t.eval = hypot(x, y)` — `paper_claim_hypot_full` |
-| **Trig** `cos` | 1 | `ℝ ∖ {0}` | — (full domain) |
+| **Trig** `cos` | 1 | `ℝ ∖ {0}` — `x = 0` is covered by no claim | — |
 | **Trig** `sin` | 1 | `ℝ ∖ {π/2}` via Path C′ — the single point `x = π/2` is **not** covered | — |
 | **Trig** `arctan` | 1 | full ℝ (full domain via Path C′) | — |
 | **Trig** `tan` | 1 | `{x ∣ cos x ≠ 0}` (full natural domain via Path C′) | — |

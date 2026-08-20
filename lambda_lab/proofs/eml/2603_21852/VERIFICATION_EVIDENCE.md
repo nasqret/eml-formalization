@@ -1,4 +1,4 @@
-# Verification evidence (2026-05-11, pre-announcement seal)
+# Verification evidence (regenerated 2026-08-20 at commit e4a3cc4)
 
 This file captures fresh re-verification evidence for the public claims
 made in [`README.md`](../../../../README.md),
@@ -28,10 +28,14 @@ alone (the default `EML` target) reports 8063 jobs; `lake build Challenge
 Solution` reports 8066. The job total is dominated by Mathlib: this project
 contributes 37 modules to that closure.
 
-All 8 062 jobs build clean. The output above is the verbatim tail of
-`lake build EML` from a local re-run; warnings are confined to
-`linter.unusedSimpArgs` and `linter.unusedVariables` (cosmetic, no
-correctness implications).
+The build is clean. The transcript above is the verbatim tail of
+`lake build EML Challenge Solution`. At this commit the only warnings the
+build emits are the 47 `declaration uses sorry` in `Challenge.lean`, which
+the Palomar Challenge/Solution mechanism requires — the Challenge states the
+theorems, the Solution proves them. Every style-linter hint
+(`linter.unusedSimpArgs`, `linter.unusedVariables`, no-op `push_cast`,
+`simpa`→`simp`) was removed in commit `e4a3cc4`; a full build now reports
+zero warnings outside `Challenge.lean`.
 
 To reproduce locally:
 

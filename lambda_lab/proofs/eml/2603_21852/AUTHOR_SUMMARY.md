@@ -85,11 +85,14 @@ value on the sealed subdomain.
 `EMLRealizationℂ` packages used as building blocks across the trig
 witnesses.
 
-### Witness-tree sizes (paper Table 4)
+### Witness-tree sizes
 All 36 primitives + 5 widening-companion witnesses have `rfl`-checked
-tree sizes (`EML.Framework.KCounting`). For the hand-tuned closed
-constants (`zero`, `two`, `−i`, `i`, `π`) our K-counts match the paper
-to the unit. For compiler-produced witnesses (`exp`, `log`, …, the
+tree sizes (`EML.Framework.KCounting`). These record the size of **our**
+witnesses; they are not a verification of the paper's Table 4. Some
+coincide — `zero` (7), `−1` (17), `e` (3), `exp` (3), `log` (7) — and
+`two` (19) matches only Table 4's direct-search column, not its compiler
+column (27). Others do not: `i` is 407 against Table 4's 131, `π` is 233
+against 193, and `−i` has no Table 4 row at all. For compiler-produced witnesses (`exp`, `log`, …, the
 Cayley `tan`) our K is **larger** than the paper's hand-tuned figures —
 because our witnesses are produced by a single structural-compiler
 theorem rather than per-primitive optimisation. We treat the gap as

@@ -471,9 +471,17 @@ that the tree returns the constant when given any environment. These
 are the building blocks for the trig witnesses, the Path~C$'$ period
 shifts, and the §G \texttt{mkZero} term.
 
-For the hand-tuned closed constants our K-counts match the paper's
-hand-tuned Table~4 figures to the unit: $K(0) = 7$, $K(2) = 19$,
-$K(-\imu) = 127$, $K(\imu) = 407$, $K(\pi) = 233$.
+Some of our K-counts coincide with the paper's Table~4 figures and
+some do not, and the difference is worth stating precisely. Agreeing:
+$K(0) = 7$ (Table~4 gives 7 for both the compiler and the direct
+search), $K(-1) = 17$ (compiler column), $K(e) = 3$, $K(e^x) = 3$ and
+$K(\ln x) = 7$. Agreeing only with the \emph{search} column:
+$K(2) = 19$, against 27 for the paper's compiler. Not agreeing:
+$K(\imu) = 407$ against Table~4's 131, and $K(\pi) = 233$ against 193;
+$-\imu$ has no Table~4 row at all. These theorems machine-check the
+size of \emph{our} witnesses, which are emitted by a structural
+compiler rather than found by search; they are not a verification of
+Table~4's values, and this development does not address minimality.
 
 \subsection{\texorpdfstring{Sheffer cousins: EDL and $-$EML}{Sheffer cousins: EDL and -EML}}\label{sec:sheffer}
 

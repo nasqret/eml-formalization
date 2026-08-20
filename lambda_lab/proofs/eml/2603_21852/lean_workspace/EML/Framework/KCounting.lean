@@ -21,7 +21,9 @@ structural compiler rather than by search, so e.g. `K_count_tanh` is
 535 416 191 and `K_count_logb` is 9 929 087, against the small minimal
 trees the paper reports. Only the atoms and the shallowest primitives
 agree with Table 4 (`K_count_exp = 3`, `K_count_log = 7`,
-`K_count_minus = 17`). Of the 44 counts here, 16 are at most 250 nodes
+`K_count_zero = 7`, `K_count_negOne = 17`). Note `K_count_minus` — the
+function `-x`, not the constant `-1` — is 17 here while Table 4 gives 57
+for its compiler and 15 for its search, so that row does *not* agree. Of the 44 counts here, 16 are at most 250 nodes
 and 28 are larger. Finding minimal witnesses is a separate problem that
 this development does not address.
 
@@ -58,8 +60,10 @@ def EMLTerm.RPN_length : EMLTerm → ℕ
 
 For each closed numeric/imaginary witness exposed in
 `Closures/Constants.lean`, the K-count reduces by `rfl` to a concrete
-numeric literal — i.e., we machine-check the witness tree's size against
-the paper's Table 4 figures. -/
+numeric literal. That literal is the size of *this development's*
+witness; comparing it with the paper's Table 4 is left to the reader,
+and the module docstring above records where the two agree and where
+they do not. -/
 
 /-- Witness tree size for `0`. -/
 theorem K_count_zero : EMLRealizationℂ.realizeℂ_zero.term.RPN_length = 7 := rfl

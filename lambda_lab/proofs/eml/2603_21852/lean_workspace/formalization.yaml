@@ -51,13 +51,17 @@ project:
     non-empty subdomain of its natural domain, and each theorem carries its
     domain hypothesis explicitly: arcsin and arccos are proved only on the open
     interval (−1, 1), with the endpoints ±1 not covered by any theorem here;
-    sin is covered for every x ≠ π/2, and that single point is likewise not
-    covered; cos is covered on x > 0 and on x < 0, so the single point x = 0 is
-    not covered either. Three claims (`claim_sqrt_full`, `claim_arcosh_full`,
-    `claim_hypot_full`) have the weaker witness-family shape ∀ env, ∃ t rather
-    than ∃ t, ∀ env, because at the boundary points √0, arcosh 1 and
-    hypot(0,0) no single environment-independent term works; they are stated in
-    that shape and should not be read as uniform witnesses. The trigonometric
+    sin at x = π/2 IS covered, by claim_sin on 0 < x < π; only the wider
+    witness-family claim claim_sin_wide excludes that point. cos is covered on
+    x > 0 and on x < 0, so x = 0 is not covered. The points in a natural domain
+    that no claim here covers are therefore exactly: cos at 0, and arcsin and
+    arccos at ±1. Six claims lead with ∀ and are witness families, in which the
+    term may depend on the input rather than being a single uniform witness:
+    claim_sqrt_full, claim_arcosh_full, claim_hypot_full, claim_sin_wide,
+    claim_tan_full and claim_arctan_full. For the first three no single
+    environment-independent term works at the boundary points √0, arcosh 1 and
+    hypot(0,0); the other three reach their wider domains by range reduction,
+    selecting a term per input. All six are stated in that weaker shape. The trigonometric
     claims assert that the real or imaginary PART of a complex witness equals
     the intended real value (vc.re = …, vc.im = …), following the paper's own
     real-part-bridge convention; this is weaker than asserting that the term
@@ -72,7 +76,7 @@ project:
     computation and the theory of exp-log expressions (the paper's other
     secondary code, 68W30), where questions of which closed forms a given
     operator set can express are long-standing. A third is the closed-form and
-    definability community, which is where the first follow-up work has landed:
+    definability community, where follow-up work has appeared:
     Carney (arXiv:2605.01636, math.LO) bounds the EML-expressible numbers, and
     Stachowiak (arXiv:2604.23893, math-ph) analyses the operator's algebraic
     structure. A fourth is the Lean and Mathlib community itself: Mathlib
@@ -255,10 +259,24 @@ automation:
     - method: agent
       tool: "Claude Opus 4.7 (1M context), via Claude Code"
       role: >-
-        Lean authoring and orchestration agent under human direction. 119 of
-        the repository's 138 commits carry its Co-Authored-By trailer
-        (2026-04-23 to 2026-05-22). It assembled the Framework modules and the
-        public theorem statements.
+        Lean authoring and orchestration agent under human direction. Across
+        the repository's 141 commits, 122 carry a Claude Co-Authored-By trailer
+        (2026-04-23 to 2026-08-20): 119 from Claude Opus 4.7 (1M context),
+        which assembled the Framework modules and the public theorem
+        statements, and 3 from Claude Opus 5 (1M context) — see the entry
+        below.
+    - method: agent
+      tool: "Claude Opus 5 (1M context), via Claude Code"
+      role: >-
+        Authored the Palomar submission artifacts themselves in three commits on
+        2026-08-19/20 (7da18ea, 231eba0, e4a3cc4): Challenge.lean, Solution.lean,
+        comparator.json and this metadata file, plus the accompanying
+        documentation corrections. It also relocated the five shared definitions
+        into EML/Core.lean so that the Challenge copy and the library copy
+        elaborate to identical constants, and removed four single-point claims
+        that were satisfiable by a constant term. It authored no new mathematics:
+        every compared theorem is discharged by reference to a pre-existing
+        theorem in EML.Framework.
     - method: other
       tool: "GPT Pro (ChatGPT Pro tier)"
       role: >-
@@ -307,7 +325,7 @@ review:
     - "Bartosz Naskręcki (author self-assessment and commit sign-off)"
     - "GPT Pro (ChatGPT Pro tier) — independent adversarial review, no shared context"
     - "Lean 4.28.0 kernel with #print axioms audit (EML/AxiomCheck.lean)"
-    - "PCSS Eagle HPC independent re-verification run (job 7041555, 2026-05-07)"
+    - "Re-verification on the author's own HPC allocations: PCSS Eagle job 7041555 (2026-05-07, an earlier commit), and an end-to-end Comparator run of this commit on the AMU WMI cluster (2026-08-20) using landrun, lean4export at v4.28.0 and the NanoDa kernel, which reported that the Solution is accepted by both the Lean kernel and NanoDa"
   notes: >-
     No human other than the author has read this formalization, and the source
     paper's author has not reviewed it. The strongest pre-submission check was

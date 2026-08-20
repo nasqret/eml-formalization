@@ -44,8 +44,8 @@
 | `sorry` / `admit` occurrences | **0** |
 | §G structural boundary points (now sealed via witness family + EReal templates) | **3 / 3** |
 | Witness-tree size — smallest | **K = 1** (the constant `1`) |
-| Witness-tree size — largest | **K = 9 929 087** (`logb`, compiler-produced) |
-| Span (smallest → largest) | **7 orders of magnitude** |
+| Witness-tree size — largest | **K = 535 416 191** (`tanh`, compiler-produced) |
+| Span (smallest → largest) | **~8.7 orders of magnitude** (K = 1 → 535 416 191) |
 
 ```mermaid
 pie showData
@@ -141,7 +141,7 @@ Every cell either lists the sealed subdomain or marks the §G boundary point.
 
 ## Witness-tree size distribution (K-counts)
 
-The 33 `rfl`-checked witness sizes span **seven orders of magnitude**, from `K = 1` (`one`) to `K = 9 929 087` (`logb`). Bars below scale logarithmically (each block = ~0.25 dex of `log₁₀ K`); raw values shown to the right.
+The 44 `rfl`-checked witness sizes in `KCounting.lean` span **~8.7 orders of magnitude**, from `K = 1` (`one`, `var`) to `K = 535 416 191` (`tanh`). The chart below omits some of the largest rows. Bars below scale logarithmically (each block = ~0.25 dex of `log₁₀ K`); raw values shown to the right.
 
 ```
 one             █                                                 1
@@ -448,7 +448,7 @@ boundary trap never appears.
 
 ### <a name="audit-trail"></a> `#print axioms` audit
 
-The artefact uses only Mathlib's standard noncomputable axioms (classical choice, function extensionality, propositional extensionality — the inherited Lean 4 / Mathlib defaults). **No project-specific axioms.** No `sorry`, no `admit`, no `native_decide` shortcuts.
+Every declaration compared by the Palomar submission depends on exactly three axioms — `propext`, `Classical.choice`, `Quot.sound` — confirmed by `#print axioms` on all 47 and by Comparator's own export. **No project-specific axioms.** Two qualifications, both disclosed in `formalization.yaml`: `Challenge.lean` contains 47 deliberate `sorry`, which is how the Challenge/Solution mechanism works — the Challenge states, the Solution proves; and `native_decide` occurs in three anonymous `example`s in `EML/Solutions/043_master_formula_param_count.lean`, a module not imported by `EML.lean` and therefore outside both the built library and the compared set.
 
 ---
 

@@ -22,8 +22,10 @@ of identical nodes, so the grammar is `S → 1 | var n | eml(S, S)`.
 Formalised here: for each of the paper's 36 calculator primitives there is a
 *concrete syntax tree* `t` in that grammar whose evaluation equals the intended
 elementary function on a stated domain. Each theorem below is one such claim.
-The witnesses are literal terms, not existence arguments: every proof in the
-accompanying Solution produces a specific tree.
+Every proof in the accompanying Solution produces a concrete tree rather than an
+abstract existence argument. For the forty claims that lead with `∃ t`, that tree
+is a single fixed term; for the six witness-family claims listed below, the tree
+is selected from the input.
 
 ## Semantics, and why it is partial
 
@@ -38,21 +40,32 @@ in the tree is applied inside its true domain and that the value is `v`.
 
 ## Two statement shapes, and one projection
 
-Most claims have the form `∃ t, ∀ env, t.eval? env = some (f (env 0))`: a single
-tree works for every input. Three claims (`claim_sqrt_full`, `claim_arcosh_full`,
-`claim_hypot_full`) instead have the form `∀ env, ∃ t, …`, because at the three
-boundary points `√0`, `arcosh 1`, `hypot(0,0)` no single environment-independent
-tree exists; the quantifier order is weaker there and is stated as such.
+Most claims have the form `∃ t, ∀ env, t.eval? env = some (f (env 0))`: one tree
+works for every input in the stated domain. **Six** claims instead lead with `∀`
+and are *witness families*, where the tree may depend on the input:
+`claim_sqrt_full`, `claim_arcosh_full`, `claim_hypot_full`, `claim_sin_wide`,
+`claim_tan_full` and `claim_arctan_full`. For the first three, no single
+environment-independent tree exists at the boundary points `√0`, `arcosh 1`,
+`hypot(0,0)`; the other three obtain their wider domains by range reduction,
+selecting a tree per input. The quantifier order is genuinely weaker in all six
+and each is stated as such.
 
 The complex-fragment trig claims assert `vc.re = …` or `vc.im = …`: the witness
 evaluates to a complex number whose real or imaginary *part* is the intended real
 value. This is weaker than "the tree evaluates to the value" and follows the
 paper's own real-part-bridge convention. Domains are stated exactly and are in
-several cases proper subintervals of the function's natural domain. Two points
-are covered by no claim here and are not asserted: `sin` at `x = π/2`, and `cos`
-at `x = 0` (the two `cos` claims below cover `x > 0` and `x < 0` only). Claims
-about a function at a single fixed input are deliberately omitted: at one point
-a constant term satisfies such a statement, so it would carry no information.
+several cases proper subintervals of the function's natural domain.
+
+Points in a function's natural domain that **no** claim here covers, and which are
+therefore not asserted: `cos` at `x = 0` (the two `cos` claims cover `x > 0` and
+`x < 0` only), and `arcsin` and `arccos` at `x = ±1` (both are proved on the open
+interval `-1 < x < 1`). Note that `x = π/2` *is* covered for `sin`, by
+`claim_sin`, whose domain `0 < x < π` contains it; only the wider witness-family
+claim `claim_sin_wide` excludes that point.
+
+Claims about a function at a single fixed input are deliberately omitted: at one
+point a constant term satisfies such a statement, so it would carry no
+information.
 
 ## Scope
 
@@ -111,9 +124,9 @@ noncomputable def EMLTermℂ.eval? (env : Nat → ℂ) : EMLTermℂ → Option �
           if vb = 0 then none else some (Complex.exp va - Complex.log vb)
       | _, _ => none
 
-/-- The evaluator computes exactly the paper's operator: on defined inputs, an
-`eml` node evaluates to `eml` of its children's values. This ties the term
-algebra above to the definition of `eml`. -/
+/-- On defined inputs an `eml` node evaluates to `eml` of its children's values,
+tying the term algebra above to the definition of the operator. This is the
+forward direction only: it does not characterise when `eval?` returns `none`. -/
 theorem eval?_node_eq_eml
     {env : Nat → ℝ} {a b : EMLTerm} {va vb : ℝ}
     (ha : a.eval? env = some va) (hb : b.eval? env = some vb) (hvb : 0 < vb) :
@@ -279,8 +292,10 @@ theorem claim_hypot_full :
 
 /-! ## Complex constants (2 primitives)
 
-`π` and `i` are not reachable in the real fragment and are sealed by literal
-complex EML trees. -/
+`π` and `i` are witnessed by literal complex EML trees. This development proves
+no inexpressibility statement, so nothing here asserts that they are *unreachable*
+in the real fragment; the complex layer is the route taken, not a proven
+necessity. -/
 
 /-- The constant `π`, as a literal complex EML tree. -/
 theorem claim_pi :
@@ -326,8 +341,8 @@ theorem claim_sin_neg :
         ∧ vc.re = Real.sin x := sorry
 
 /-- `sin x` for every `x ≠ π/2`, as a witness family (the tree depends on `x`).
-Note this is **not** all of `ℝ`: the single point `x = π/2` is not covered by
-any claim in this development. -/
+The excluded point is not a gap in the development: `claim_sin` above covers
+`0 < x < π`, which contains `π/2`. -/
 theorem claim_sin_wide :
     ∀ x : ℝ, x ≠ Real.pi / 2 →
       ∃ t : EMLTermℂ, ∃ vc : ℂ,
