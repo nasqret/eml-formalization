@@ -112,9 +112,9 @@ Every cell either lists the sealed subdomain or marks the §G boundary point.
 | | `σ` (sigmoid) | full | 98 593 | ✅ |
 | | `√` | `(0, ∞)` | 2 589 | ✅ |
 | | `√` at `0` | — | — | ⚠ §G |
-| **Hyperbolic** | `sinh` | full | — | ✅ |
-| | `cosh` | full | — | ✅ |
-| | `tanh` | full | — | ✅ |
+| **Hyperbolic** | `sinh` | full | 935 | ✅ |
+| | `cosh` | full | 571 | ✅ |
+| | `tanh` | full | 535 416 191 | ✅ |
 | | `arsinh` | full | 566 933 | ✅ |
 | | `artanh` | `(−1, 1)` | 2 195 | ✅ |
 | | `arcosh` | `(1, ∞)` | 567 605 | ✅ |
@@ -141,7 +141,7 @@ Every cell either lists the sealed subdomain or marks the §G boundary point.
 
 ## Witness-tree size distribution (K-counts)
 
-The 44 `rfl`-checked witness sizes in `KCounting.lean` span **~8.7 orders of magnitude**, from `K = 1` (`one`, `var`) to `K = 535 416 191` (`tanh`). The chart below omits some of the largest rows. Bars below scale logarithmically (each block = ~0.25 dex of `log₁₀ K`); raw values shown to the right.
+The 44 `rfl`-checked witness sizes in `KCounting.lean` span **~8.7 orders of magnitude**, from `K = 1` (`one`, `var`) to `K = 535 416 191` (`tanh`). All 44 are covered by the table above; the chart shows a representative spread. Bars below scale logarithmically (each block = ~0.25 dex of `log₁₀ K`); raw values shown to the right.
 
 ```
 one             █                                                 1
@@ -175,6 +175,7 @@ mul             █████████████████████�
 pow             █████████████████████████                 1 069 569
 arcsin          ██████████████████████████                1 704 019
 div             ████████████████████████████              5 896 223
+tanh            ███████████████████████████████████     535 416 191
 logb            ███████████████████████████████           9 929 087
 ```
 
